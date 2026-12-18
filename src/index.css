@@ -1,0 +1,48 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --color-ivory: #f8f3e6;
+  --color-sand: #ece2cb;
+  --color-beige: #e0d3b6;
+  --color-eter: #2f4a36;
+  --color-eter-deep: #223a29;
+  --color-sage: #b7c5a0;
+  --color-matcha: #8da35a;
+  --color-graphite: #262a26;
+  --color-champagne: #b9a06a;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-ivory);
+    color: var(--color-graphite);
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3, .font-serif { font-family: var(--font-serif); }
+  button { cursor: pointer; }
+  :where(a, button, input, select, textarea, [role="tab"]):focus-visible {
+    outline: 2px solid var(--color-eter);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@keyframes sheet-in { from { transform: translateY(24px); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }
+@keyframes side-in { from { transform: translateX(32px); opacity: 0 } to { transform: none; opacity: 1 } }
+.anim-sheet { animation: sheet-in .25s ease-out }
+.anim-fade { animation: fade-in .2s ease-out }
+.anim-side { animation: side-in .25s ease-out }
