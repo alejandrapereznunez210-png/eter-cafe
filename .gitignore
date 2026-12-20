@@ -25,7 +25,10 @@ dist-ssr
 
 .vercel
 
-# Environment variables
 .env
 .env.*
 !.env.example
+*.db
+eter_cafe.db
+.venv/
+__pycache__/

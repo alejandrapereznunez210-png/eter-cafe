@@ -1,129 +1,93 @@
-# ÉTER Café — Interactive Ordering Web Application
+# React + TypeScript + Vite
 
-**ÉTER Café** is a customer-facing web application developed to digitalize the ordering experience of a small coffee business.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-The application allows customers to explore the beverage menu, customize their drinks, add products to a shopping cart, and prepare their orders through WhatsApp.
+Currently, two official plugins are available:
 
-**Live Demo:** https://eter-cafe.vercel.app
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
+## React Compiler
 
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
----
+## Expanding the ESLint configuration
 
-## Project Overview
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
-ÉTER Café was developed to provide a simple, accessible, and visually consistent digital ordering experience.
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
 
-The application combines a product catalog with interactive customization options, allowing customers to personalize their beverages before placing an order.
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
 
-## Main Features
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 
-- **Product Catalog:** Browse beverages, descriptions, prices, and product images.
-- **Interactive Customization:** Select beverage temperature, sweetness level, coffee or matcha intensity when applicable, and additional preferences.
-- **Shopping Cart:** Review selected products, quantities, customizations, and order total.
-- **WhatsApp Integration:** Generate a pre-filled order message that the customer can review and send.
-- **Location Sharing:** Allow customers to share their location to facilitate delivery coordination.
-- **Responsive Interface:** Designed for use on desktop and mobile devices.
-
-## Technology Stack
-
-- React
-- TypeScript
-- Vite
-- Tailwind CSS
-- JavaScript
-- Vercel
-
-## Getting Started
-
-### Requirements
-
-- Node.js
-- npm
-
-### Installation
-
-Clone the repository:
-
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
 ```
 
-Navigate to the project directory:
+You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
 
-```bash
-cd eter-cafe
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
+
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+
 ```
 
-Install dependencies:
+## Actualización de menú y personalización
+
+El menú se administra desde `src/menu.ts`. Las opciones de personalización de cada bebida (temperatura, dulzor, intensidad cuando aplica y notas) se muestran desde el detalle del producto en `src/App.tsx` y se incluyen en el resumen y mensaje de WhatsApp.
+
+Para ejecutar el proyecto en una instalación nueva:
 
 ```bash
 npm install
-```
-
-### Environment Variables
-
-Create a `.env` file in the project root using `.env.example` as a reference.
-
-Configure the WhatsApp business number:
-
-```env
-VITE_WHATSAPP_NUMBER=YOUR_WHATSAPP_NUMBER
-```
-
-Use the international format with country code and digits only.
-
-Do not upload your `.env` file or private credentials to GitHub.
-
-### Run Locally
-
-```bash
 npm run dev
 ```
 
-### Production Build
+Para comprobar y publicar una actualización:
 
 ```bash
 npm run build
+npx vercel --prod
 ```
-
-## Project Structure
-
-```text
-eter-cafe/
-├── public/
-│   └── img/
-├── src/
-│   ├── App.tsx
-│   ├── menu.ts
-│   └── index.css
-├── .env.example
-├── .gitignore
-├── index.html
-├── package.json
-├── package-lock.json
-├── tsconfig.json
-└── vite.config.ts
-```
-
-## Order Flow
-
-1. The customer explores the beverage catalog.
-2. The customer opens a product detail.
-3. The customer selects available customization preferences.
-4. The product is added to the shopping cart.
-5. The customer reviews the order and provides the required information.
-6. The application prepares the order message in WhatsApp.
-7. The customer reviews and manually sends the message.
-
-**Note:** WhatsApp integration uses a pre-filled message. The application does not send messages automatically in the background or store orders in a dedicated backend database.
-
-## Deployment
-
-The application is deployed using Vercel.
-
-Live application: https://eter-cafe.vercel.app
-
----
-
-**Developed as a real-world digital project for ÉTER Café.**

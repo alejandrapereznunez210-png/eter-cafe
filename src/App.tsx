@@ -158,14 +158,29 @@ export default function App() {
           </div>
         </header>
         {view === "checkout" ? (
-          <Checkout lines={lines} total={total} onConfirm={(o) => {
-            const newOrder: CustomerOrder = { ...o, lines, total, n: `ETER-${Date.now().toString().slice(-6)}` }
+          <Checkout lines={lines} total={total} onConfirm={async (o) => {
+            // Open a blank tab synchronously from the user's click so the browser does not block WhatsApp after the API request.
+            const whatsappTab = WHATSAPP_NUMBER ? window.open("about:blank", "_blank") : null
+            const apiUrl = (import.meta.env.VITE_API_URL ?? "").replace(/\/$/, "")
+            let folio = `ETER-${Date.now().toString().slice(-6)}`
+            try {
+              if (apiUrl) {
+                const response = await fetch(`${apiUrl}/api/orders`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...o, lines, total }) })
+                if (!response.ok) throw new Error("No pudimos registrar tu pedido. Intenta nuevamente.")
+                const saved = await response.json()
+                folio = saved.folio
+              }
+            } catch (error) {
+              whatsappTab?.close()
+              throw error
+            }
+            const newOrder: CustomerOrder = { ...o, lines, total, n: folio }
             setOrder(newOrder)
             setCart({})
             setView("done")
             window.scrollTo(0, 0)
             const url = whatsappUrl(newOrder)
-            if (url) window.open(url, "_blank", "noopener,noreferrer")
+            if (url && whatsappTab) whatsappTab.location.href = url
           }} onBack={() => setView("shop")} />
         ) : order && (
           <Done order={order} onWhatsApp={() => { const url = whatsappUrl(order); if (url) window.open(url, "_blank", "noopener,noreferrer") }} onNew={() => { setOrder(null); setView("shop") }} />
@@ -438,7 +453,7 @@ function Detail({ p, onClose, onAdd }: { p: Product; onClose: () => void; onAdd:
 
 /* ---------------- Checkout ---------------- */
 type Lines = OrderLine[]
-function Checkout({ lines, total, onConfirm, onBack }: { lines: Lines; total: number; onConfirm: (o: { name: string; mode: string; pay: string; address: string; notes: string; latitude: number | null; longitude: number | null }) => void; onBack: () => void }) {
+function Checkout({ lines, total, onConfirm, onBack }: { lines: Lines; total: number; onConfirm: (o: { name: string; mode: string; pay: string; address: string; notes: string; latitude: number | null; longitude: number | null }) => void | Promise<void>; onBack: () => void }) {
   const [name, setName] = useState("")
   const [mode, setMode] = useState<"Recoger" | "Entrega a domicilio">("Recoger")
   const [addr, setAddr] = useState("")
@@ -533,14 +548,18 @@ function Checkout({ lines, total, onConfirm, onBack }: { lines: Lines; total: nu
       { enableHighAccuracy: true, timeout: 30000, maximumAge: 0 },
     )
   }
-  const submit = (e: React.FormEvent) => {
+  const [submitting, setSubmitting] = useState(false)
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault()
     const er: typeof errs = {}
     if (!name.trim()) er.name = "Escribe tu nombre para identificar tu pedido."
     if (delivery && !addr.trim() && loc !== "ok") er.addr = "Escribe tu dirección o una referencia. La ubicación de esta computadora no fue suficientemente precisa."
     setErrs(er)
     if (Object.keys(er).length) return
-    onConfirm({ name: name.trim(), mode, pay, address: addr.trim(), notes: notes.trim(), latitude: coordinates?.latitude ?? null, longitude: coordinates?.longitude ?? null })
+    setSubmitting(true)
+    try { await onConfirm({ name: name.trim(), mode, pay, address: addr.trim(), notes: notes.trim(), latitude: coordinates?.latitude ?? null, longitude: coordinates?.longitude ?? null }) }
+    catch (error) { setErrs({ name: error instanceof Error ? error.message : "No fue posible registrar el pedido. Intenta nuevamente." }) }
+    finally { setSubmitting(false) }
   }
 
   if (lines.length === 0)
@@ -647,7 +666,7 @@ function Checkout({ lines, total, onConfirm, onBack }: { lines: Lines; total: nu
           <span className="text-lg font-semibold">Total</span>
           <span className="font-serif text-4xl font-bold text-eter-deep tabular-nums">{money(total)}</span>
         </div>
-        <button type="submit" className="mt-5 min-h-14 w-full rounded-full bg-eter text-lg font-semibold text-ivory transition hover:bg-eter-deep active:scale-[.98]">Confirmar pedido · {money(total)}</button>
+        <button type="submit" disabled={submitting} className="mt-5 min-h-14 w-full rounded-full bg-eter text-lg font-semibold text-ivory transition hover:bg-eter-deep active:scale-[.98] disabled:opacity-60">{submitting ? "Registrando pedido…" : `Confirmar pedido · ${money(total)}`}</button>
         <button type="button" onClick={onBack} className="mt-2 min-h-11 w-full font-semibold text-eter underline underline-offset-4">Modificar mi pedido</button>
       </aside>
     </form>
