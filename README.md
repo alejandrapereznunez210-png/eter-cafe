@@ -1,4 +1,4 @@
-# ☕ ÉTER Café — Interactive Digital Coffee Shop
+# ÉTER Café — Interactive Digital Coffee Shop
 
 <p align="center">
   <img src="public/assets/logo/logoeter.png" alt="ÉTER Café Logo" width="180"/>
@@ -17,7 +17,7 @@
 
 ---
 
-## 📌 Overview
+##  Overview
 
 **ÉTER Café** is an interactive web application designed to bring a traditional coffee shop experience into the digital world.
 
@@ -27,7 +27,7 @@ Unlike a static digital menu, this application incorporates an interactive custo
 
 The project was developed as part of the digital transformation of ÉTER Café, with the goal of improving customer interaction, simplifying order management, and creating a foundation for future business growth.
 
-## 🎯 Project Objectives
+## Project Objectives
 
 - Develop an interactive digital menu accessible through a public URL or QR code.
 - Allow customers to personalize beverages before ordering.
@@ -36,7 +36,7 @@ The project was developed as part of the digital transformation of ÉTER Café, 
 - Connect the frontend to a backend API for order processing and storage.
 - Create a scalable foundation for future digital business services.
 
-## ✨ Key Features
+## Key Features
 
 ### 1. Interactive Digital Menu
 
@@ -103,7 +103,7 @@ This allows the business to maintain an organized record of incoming orders inst
 
 ---
 
-## 🛠️ Technologies Used
+## Technologies Used
 
 | Technology | Purpose |
 |---|---|
@@ -120,7 +120,7 @@ This allows the business to maintain an organized record of incoming orders inst
 | Render | Backend deployment |
 | Git & GitHub | Version control and project management |
 
-## 🏗️ System Architecture
+##  System Architecture
 
 The application follows a frontend-backend architecture.
 
@@ -161,7 +161,7 @@ The application follows a frontend-backend architecture.
 
 **WhatsApp:** Provides the communication channel through which customers submit their prepared orders.
 
-## 📂 Project Structure
+##  Project Structure
 
 The public frontend and backend are maintained in separate repositories.
 
@@ -200,7 +200,7 @@ eter-cafe-backend/
 └── README.md
 ```
 
-## ⚙️ Local Installation
+##  Local Installation
 
 ### Prerequisites
 
@@ -253,7 +253,7 @@ Configure the required environment variables, database connection, and backend d
 
 ---
 
-## 🌐 Deployment
+##  Deployment
 
 The application is deployed using cloud services.
 
@@ -266,7 +266,7 @@ The application is deployed using cloud services.
 
 The frontend communicates with the deployed backend through the `VITE_API_URL` environment variable.
 
-## 🎨 UI/UX Design Philosophy
+##  UI/UX Design Philosophy
 
 The visual identity of ÉTER Café is based on a minimalist and welcoming aesthetic.
 
@@ -283,7 +283,7 @@ The main design objective is to make digital ordering feel as approachable and e
 
 The application prioritizes usability, visual consistency, and a frictionless customer journey.
 
-## 🔮 Future Improvements
+##  Future Improvements
 
 Potential improvements include:
 
@@ -296,35 +296,6 @@ Potential improvements include:
 - Business analytics and sales reporting.
 - Progressive Web App (PWA) capabilities.
 
-## 💡 What I Learned
-
-Developing ÉTER Café allowed me to work on a complete software solution that connects the customer experience with real business operations.
-
-Throughout this project, I strengthened my knowledge of:
-
-- Frontend development with React and TypeScript.
-- Backend development with Python and FastAPI.
-- REST API integration.
-- Relational database management.
-- Environment variable configuration.
-- Cloud deployment and production environments.
-- Git and GitHub version control.
-- User-centered interface design.
-- Integration between independent software components.
-- Solving practical problems through software engineering.
-
-One of the most valuable aspects of this project was understanding how different technologies work together to transform a business process into a functional digital experience.
-
----
-
-## 👩‍💻 Developer
-
-**Alejandra Pérez Núñez**
-
-Computer Science Engineering Student  
-Instituto Tecnológico de Durango
-
-Interested in software development, interactive applications, UI/UX design, and building complete digital solutions that combine functionality, usability, and business value.
 
 <p align="center">
   <strong>ÉTER Café</strong><br/>
